@@ -83,7 +83,7 @@ object, so a reported parameter cannot drift from the simulated one.
   error-vs-jitter envelope plot.
   Forces the Agg backend at import time.
 - `manuscript_variables.py` — hydrates the full `{{TOKEN}}` map from
-  `manuscript/config.yaml` (identity only) plus `solve_mission` and
+  `docs/manuscript/config.yaml` (identity only) plus `solve_mission` and
   `scenario_descriptor` (every number). Nothing numeric is hand-authored.
 
 ## How `mission.py` implements the frozen `MissionProvider`

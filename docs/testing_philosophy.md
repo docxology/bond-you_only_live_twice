@@ -105,7 +105,7 @@ bite. The last two replace assertions that could not fail:
   optimum; before the fix it went red.
 
 - **The manuscript token gate.** `test_all_manuscript_tokens_are_generated`
-  scans `manuscript/[0-9]*.md` for `{{TOKEN}}` references and fails if any is
+  scans `docs/manuscript/[0-9]*.md` for `{{TOKEN}}` references and fails if any is
   not produced by `generate_variables()`. It asserts `used > 0` first, so it
   cannot pass by finding nothing. (During this package's Phase-5 pass, renaming
   one token made it fail immediately — the gate is live, not decorative.)
