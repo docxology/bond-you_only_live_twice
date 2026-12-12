@@ -32,7 +32,8 @@ exposed through the frozen BOND-API `MissionProvider` protocol.
 | `../README.md` | Package overview, capability table, quick-start commands |
 | `../AGENTS.md` | The layer contract and the verification gate |
 | `../TODO.md` | Real remaining work and declared integration points |
-| `../manuscript/README.md`, `../manuscript/AGENTS.md`, `../manuscript/SYNTAX.md` | The manuscript's own file inventory, token protocol and syntax reference |
+| `manuscript/README.md`, `manuscript/AGENTS.md`, `manuscript/SYNTAX.md` | The manuscript's own file inventory, token protocol and syntax reference |
+| `manuscript/MANUSCRIPT_STATUS.md` | Publication boundary and evidence scope |
 
 ## Ground rules in one paragraph
 

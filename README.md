@@ -94,7 +94,7 @@ src/you_only_live_twice/
   pattern_of_life.py  scenario.py  mission.py  figures.py  manuscript_variables.py
 scripts/
   run_mission.py  00_preflight.py  render_figures.py  z_generate_manuscript_variables.py
-manuscript/  docs/  tests/
+docs/manuscript/  docs/  tests/
 ```
 
 The domain core is infrastructure-free and importable without BOND-API: only
@@ -142,9 +142,10 @@ computation only (no mocks). Published at
 | Read | For |
 | --- | --- |
 | `AGENTS.md` | The layer contract and the verification gate |
+| `docs/README.md` | The documentation index and reading order |
 | `docs/AGENTS.md` | Working procedure: what is frozen, the order of operations, package-specific traps |
 | `docs/agent_instructions.md` | The hard operational rules |
 | `docs/architecture.md` | Module-by-module architecture and the `MissionProvider` mapping |
 | `docs/testing_philosophy.md` | The no-mock / real-data / determinism doctrine as it applies here |
-| `manuscript/` | The paper, its `{{TOKEN}}` protocol and its bibliography |
+| `docs/manuscript/` | The paper, its `{{TOKEN}}` protocol and its bibliography |
 | `TODO.md` | Real remaining work and declared integration points |

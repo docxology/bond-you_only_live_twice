@@ -89,7 +89,7 @@ than a loud failure.
 ## Manuscript
 
 - Manuscript numbers flow from `src/you_only_live_twice/manuscript_variables.py`
-  (metrics and scenario parameters) plus `manuscript/config.yaml` (identity
+  (metrics and scenario parameters) plus `docs/manuscript/config.yaml` (identity
   only). Never hand-author a metric in prose; use `{{TOKEN}}` and keep the live
   cross-reference test green.
 - Scenario parameters reach the manuscript as `{{SETUP_*}}` tokens derived from

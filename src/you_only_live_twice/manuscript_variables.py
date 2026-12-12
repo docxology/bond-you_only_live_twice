@@ -1,6 +1,6 @@
 """Manuscript ``{{TOKEN}}`` hydration for the VOLCANO manuscript.
 
-Loads ``manuscript/config.yaml`` (paper identity) and computes the live metrics
+Loads ``docs/manuscript/config.yaml`` (paper identity) and computes the live metrics
 the manuscript prose injects, entirely from the deterministic mission scenario
 via the single analysis source :func:`you_only_live_twice.scenario.solve_mission`
 (the same results the mission adapter reports). No metric is hand-authored in
@@ -36,7 +36,7 @@ __all__ = ["generate_variables", "load_mission_config"]
 
 #: Path used by scripts when run from the package root.
 _DEFAULT_CONFIG = (
-    Path(__file__).resolve().parent.parent.parent / "manuscript" / "config.yaml"
+    Path(__file__).resolve().parent.parent.parent / "docs" / "manuscript" / "config.yaml"
 )
 
 
@@ -87,7 +87,7 @@ def generate_variables(
     Args:
         require_analysis_outputs: accepted for parity with the suite convention;
             metrics here are always computed deterministically.
-        config_path: optional override path to ``manuscript/config.yaml``.
+        config_path: optional override path to ``docs/manuscript/config.yaml``.
         now: optional fixed generation timestamp (for deterministic tests).
 
     Returns a ``{token: str_value}`` mapping.

@@ -17,8 +17,8 @@ from you_only_live_twice.manuscript_variables import (
     load_mission_config,
 )
 
-#: manuscript/ directory (sibling of tests/).
-_MANUSCRIPT = Path(__file__).resolve().parent.parent / "manuscript"
+#: Maintained manuscript source directory (sibling of tests/, under docs/).
+_MANUSCRIPT = Path(__file__).resolve().parent.parent / "docs" / "manuscript"
 
 
 def test_generate_variables_returns_string_map() -> None:
