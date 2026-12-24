@@ -148,6 +148,49 @@ def test_pattern_summary() -> None:
     assert sum(summary["events_by_kind"].values()) == len(events)
 
 
+def test_pattern_summary_reports_diurnal_period() -> None:
+    """A 24-hour spike train must return 24 h, not a truncated sub-day harmonic."""
+    events = tuple(
+        BaseActivity(float(day * 86400 + 3600), "ingress") for day in range(7)
+    )
+    summary = pattern_summary(events)
+    assert summary["dominant_period_hours"] == pytest.approx(24.0, abs=0.5)
+
+
+def test_build_schedule_rejects_non_week_horizon() -> None:
+    with pytest.raises(ValueError, match="seven-day"):
+        build_weekly_activity_schedule(num_days=8)
+
+
+def test_hourly_histogram_rejects_events_outside_window() -> None:
+    events = build_weekly_activity_schedule(seed=1967)
+    with pytest.raises(ValueError, match="outside"):
+        hourly_histogram(events, num_days=3)
+    in_window = tuple(e for e in events if e.timestamp_s < 3 * 86400.0)
+    hist = hourly_histogram(in_window, num_days=3)
+    assert hist.shape == (72,)
+    assert hist.sum() == len(in_window)
+    with pytest.raises(ValueError):
+        hourly_histogram((), num_days=-1)
+
+
+def test_daily_profile_and_tempo_respect_window() -> None:
+    events = (
+        BaseActivity(0.0, "rf"),
+        BaseActivity(3600.0, "rf"),
+        BaseActivity(86400.0, "rf"),
+    )
+    profile = daily_activity_profile(events, num_days=2)
+    assert profile.shape == (24,)
+    assert profile[0] == pytest.approx(1.0)
+    assert profile[1] == pytest.approx(0.5)
+    assert operational_tempo(events, num_days=1) == "low"
+    with pytest.raises(ValueError):
+        daily_activity_profile(events, num_days=0)
+    with pytest.raises(ValueError):
+        operational_tempo(events, num_days=0)
+
+
 def test_dominant_period_hours_empty_search_returns_nan() -> None:
     """A search window with no valid lags (max < min) must yield NaN, not a bogus period."""
     series = np.ones(100)

@@ -107,6 +107,21 @@ def test_build_volcano_scene_is_deterministic_and_contains_lair() -> None:
         build_volcano_scene(size=0)
 
 
+def test_build_volcano_scene_rejects_off_grid_lair() -> None:
+    with pytest.raises(ValueError, match="inside the 8x8 grid"):
+        build_volcano_scene(size=8)
+    with pytest.raises(ValueError, match="inside the 32x32 grid"):
+        build_volcano_scene(
+            size=32, cone_radius_cells=8, lair_offset_cells=(40.0, 40.0)
+        )
+
+
+def test_build_volcano_scene_rejects_out_of_bounds_lair_centre() -> None:
+    # The footprint still clips the grid edge, but the rounded centre is outside.
+    with pytest.raises(ValueError, match="outside the 16x16 grid"):
+        build_volcano_scene(size=16, cone_radius_cells=4, lair_offset_cells=(10.0, 0.0))
+
+
 def test_detect_concealed_lair_recovers_injected_lair() -> None:
     """The fused peak must land in the injected footprint — no score fallback.
 

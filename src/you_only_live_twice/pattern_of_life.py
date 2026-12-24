@@ -78,12 +78,17 @@ def build_weekly_activity_schedule(
     drawn by rejection sampling against the rate envelope, so the *shape* of
     the pattern of life is exactly controlled and reproducible.
 
+    ``num_days`` is fixed at 7: the schedule models one observation week, and
+    any other value raises ``ValueError``.
+
     Returns an ascending tuple of :class:`BaseActivity`.
     """
     if base_rate_per_hour <= 0.0:
         raise ValueError("base_rate_per_hour must be positive")
-    if num_days < 1:
-        raise ValueError("num_days must be >= 1")
+    if num_days != 7:
+        raise ValueError(
+            "num_days must be 7: the schedule models a seven-day observation week"
+        )
     rng = np.random.default_rng(seed)
     horizon_s = num_days * SECONDS_PER_DAY
 
@@ -117,20 +122,32 @@ def build_weekly_activity_schedule(
 def hourly_histogram(events: tuple[BaseActivity, ...], num_days: int = 7) -> np.ndarray:
     """Count activity per one-hour bin over the observation window.
 
-    Returns a vector of length ``num_days * 24``.
+    Returns a vector of length ``num_days * 24``. Events outside the requested
+    window are rejected rather than folded into the final bin.
     """
+    if num_days < 0:
+        raise ValueError("num_days must be non-negative")
     bins = num_days * 24
     counts = np.zeros(bins, dtype=int)
     for event in events:
-        idx = min(int(event.timestamp_s // SECONDS_PER_HOUR), bins - 1)
+        idx = int(event.timestamp_s // SECONDS_PER_HOUR)
+        if idx >= bins:
+            raise ValueError(
+                f"event at {event.timestamp_s:.1f} s lies outside the "
+                f"{num_days}-day observation window"
+            )
         counts[idx] += 1
     return counts.astype(float)
 
 
-def daily_activity_profile(events: tuple[BaseActivity, ...]) -> np.ndarray:
+def daily_activity_profile(
+    events: tuple[BaseActivity, ...], num_days: int = 7
+) -> np.ndarray:
     """Mean activity per hour of day across the observed days (length 24)."""
-    hist = hourly_histogram(events, num_days=7)
-    return hist.reshape(7, 24).mean(axis=0)  # type: ignore[no-any-return]
+    if num_days < 1:
+        raise ValueError("num_days must be >= 1")
+    hist = hourly_histogram(events, num_days=num_days)
+    return hist.reshape(num_days, 24).mean(axis=0)  # type: ignore[no-any-return]
 
 
 def aggregate_autocorrelation(
@@ -216,9 +233,12 @@ def operational_tempo(
     events: tuple[BaseActivity, ...],
     low_h: float = 1.0,
     high_h: float = 4.0,
+    num_days: int = 7,
 ) -> str:
     """Classify operational tempo from mean activity rate (events/hour)."""
-    mean_rate = len(events) / (7 * 24.0)
+    if num_days < 1:
+        raise ValueError("num_days must be >= 1")
+    mean_rate = len(events) / (num_days * 24.0)
     if mean_rate < low_h:
         return "low"
     if mean_rate <= high_h:
@@ -226,15 +246,19 @@ def operational_tempo(
     return "high"
 
 
-def pattern_summary(events: tuple[BaseActivity, ...]) -> dict[str, Any]:
+def pattern_summary(
+    events: tuple[BaseActivity, ...], num_days: int = 7
+) -> dict[str, Any]:
     """One-call characterization of a base's pattern of life.
 
     Returns a dict of the headline metrics: histogram, daily profile, dominant
-    period, peak windows, duty cycle, tempo, and event counts by kind.
+    period, peak windows, duty cycle, tempo, and event counts by kind. The
+    dominant period is measured on the full ``num_days * 24`` hourly series,
+    so diurnal (24 h) and weekly (168 h) periods are within the search range.
     """
-    hist = hourly_histogram(events)
-    profile = daily_activity_profile(events)
-    period = dominant_period_hours(profile)
+    hist = hourly_histogram(events, num_days=num_days)
+    profile = daily_activity_profile(events, num_days=num_days)
+    period = dominant_period_hours(hist)
     by_kind: dict[str, int] = {}
     for kind in ACTIVITY_KINDS:
         by_kind[kind] = sum(1 for e in events if e.kind == kind)
@@ -244,7 +268,7 @@ def pattern_summary(events: tuple[BaseActivity, ...]) -> dict[str, Any]:
         "daily_profile": profile,
         "dominant_period_hours": period,
         "peak_windows": peak_activity_windows(profile),
-        "duty_cycle": duty_cycle(events),
-        "tempo": operational_tempo(events),
+        "duty_cycle": duty_cycle(events, num_days=num_days),
+        "tempo": operational_tempo(events, num_days=num_days),
         "events_by_kind": by_kind,
     }

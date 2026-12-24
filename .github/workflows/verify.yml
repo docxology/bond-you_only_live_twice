@@ -1,0 +1,38 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version-file: .python-version
+          enable-cache: true
+      - name: Sync dev dependencies
+        run: uv sync --extra dev
+      - name: Tests with coverage floor
+        run: uv run pytest tests/ --cov=src --cov-fail-under=90
+      - name: Lint
+        run: uv run ruff check src/ scripts/ tests/
+      - name: Format check
+        run: uv run ruff format --check src/ scripts/ tests/
+      - name: Type check
+        run: uv run mypy src/ scripts/
+      - name: Protocol preflight
+        run: uv run python scripts/00_preflight.py
+      - name: Vendored provenance check
+        run: uv run python scripts/vendor.py --check
+      - name: Exemplar lineage check
+        run: |
+          if rg -n "template[_]code_project" .; then
+            echo "Exemplar lineage strings found" >&2
+            exit 1
+          fi

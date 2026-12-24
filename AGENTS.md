@@ -78,6 +78,8 @@ pattern analyzer) with the `GadgetRegistry`.
 uv run pytest tests/ --cov=src --cov-fail-under=90
 uv run ruff check src/ scripts/ tests/ && uv run ruff format --check src/ scripts/ tests/
 uv run mypy src/ scripts/
+uv run python scripts/00_preflight.py
+uv run python scripts/vendor.py --check
 rg -n "template[_]code_project" . || echo CLEAN   # lineage must be zero
 git status --short                                 # clean after commit
 ```

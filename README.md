@@ -122,10 +122,14 @@ uv run python scripts/run_mission.py execute
 uv run python scripts/z_generate_manuscript_variables.py
 uv run python scripts/render_figures.py
 
-# Quality gate:
+# Quality gate (also run by .github/workflows/verify.yml on push/pull_request):
 uv run pytest tests/ --cov=src --cov-fail-under=90
 uv run ruff check src/ scripts/ tests/
+uv run ruff format --check src/ scripts/ tests/
 uv run mypy src/ scripts/
+uv run python scripts/00_preflight.py
+uv run python scripts/vendor.py --check
+rg -n "template[_]code_project" . || echo CLEAN
 ```
 
 The enforced floor is **90 % line and branch coverage** on `src/`, with zero

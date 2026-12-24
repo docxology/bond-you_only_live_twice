@@ -25,6 +25,7 @@ The module is infrastructure-free and importable without BOND-API.
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -38,6 +39,7 @@ from you_only_live_twice.rendezvous_windows import (
 
 __all__ = [
     "CaptureWindow",
+    "capture_envelope_series",
     "capture_windows",
     "phasing_lead_angle",
     "phasing_wait_time",
@@ -95,6 +97,26 @@ def relative_speed(
     """Magnitude of the relative velocity vector at time ``t_s``, m/s."""
     _rho, rho_dot = relative_state(chaser, target, t_s, mu)
     return float(np.linalg.norm(rho_dot))
+
+
+def capture_envelope_series(
+    chaser: CircularOrbit,
+    target: CircularOrbit,
+    times: Sequence[float],
+    mu: float = MU_EARTH,
+) -> tuple[list[float], list[float]]:
+    """Slant range (km) and relative speed (m/s) at each epoch.
+
+    Both series are full 3-D vector magnitudes — the same quantities
+    :func:`capture_windows` compares against the capture envelope.
+    """
+    ranges_km: list[float] = []
+    speeds_m_s: list[float] = []
+    for t in times:
+        rho, rho_dot = relative_state(chaser, target, float(t), mu)
+        ranges_km.append(float(np.linalg.norm(rho) / 1e3))
+        speeds_m_s.append(float(np.linalg.norm(rho_dot)))
+    return ranges_km, speeds_m_s
 
 
 def velocity_matching_budget(

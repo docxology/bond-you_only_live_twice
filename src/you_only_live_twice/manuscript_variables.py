@@ -36,7 +36,10 @@ __all__ = ["generate_variables", "load_mission_config"]
 
 #: Path used by scripts when run from the package root.
 _DEFAULT_CONFIG = (
-    Path(__file__).resolve().parent.parent.parent / "docs" / "manuscript" / "config.yaml"
+    Path(__file__).resolve().parent.parent.parent
+    / "docs"
+    / "manuscript"
+    / "config.yaml"
 )
 
 
