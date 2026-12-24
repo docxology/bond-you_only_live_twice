@@ -290,7 +290,8 @@ def build_volcano_scene(
     Returns a dict with ``elevation``, ``thermal`` (2-D grids), the ground-truth
     ``lair_center`` (row, col), ``lair_radius_cells``, ``lair_footprint`` (the
     frozen set of carved cells — the ground-truth extent of the facility), and
-    ``parameters``.
+    ``parameters``. Raises ``ValueError`` when the lair has no in-grid cells or
+    its rounded centre lies outside the grid.
     """
     if size <= 0:
         raise ValueError("size must be positive")
@@ -311,6 +312,17 @@ def build_volcano_scene(
     lair_col = cx + float(lair_offset_cells[1])
     lair_dist = np.sqrt((ys - lair_row) ** 2 + (xs - lair_col) ** 2)
     lair_mask = lair_dist <= lair_radius_cells
+    if not lair_mask.any():
+        raise ValueError(
+            f"lair at ({lair_row:.1f}, {lair_col:.1f}) has no cells inside the "
+            f"{size}x{size} grid; adjust size, cone_radius_cells, or lair_offset_cells"
+        )
+    lair_center = (round(lair_row), round(lair_col))
+    if not (0 <= lair_center[0] < size and 0 <= lair_center[1] < size):
+        raise ValueError(
+            f"lair centre {lair_center} lies outside the {size}x{size} grid; "
+            "adjust size, cone_radius_cells, or lair_offset_cells"
+        )
     # Carve: inside the lair, elevation drops to a low flat shelf.
     base_shelf = elevation[lair_mask].mean() - cone_height_m * 0.25
     carved = elevation.copy()
@@ -332,7 +344,7 @@ def build_volcano_scene(
     return {
         "elevation": terrain,
         "thermal": thermal,
-        "lair_center": (round(lair_row), round(lair_col)),
+        "lair_center": lair_center,
         "lair_radius_cells": float(lair_radius_cells),
         "lair_footprint": footprint,
         "parameters": {

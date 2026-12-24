@@ -218,8 +218,8 @@ def plot_orbital_capture(
 ) -> str:
     """Plot capture range + relative speed vs time with the capture window shaded."""
     from you_only_live_twice.orbital_capture import (
+        capture_envelope_series,
         capture_windows,
-        relative_state,
     )
     from you_only_live_twice.scenario import (
         CAPTURE_MAX_RANGE_KM,
@@ -230,12 +230,7 @@ def plot_orbital_capture(
     chaser = scenario["orbits"]["chaser"]
     target = scenario["orbits"]["target"]
     times = list(range(int(t_start), int(t_end) + int(dt_s), int(dt_s)))
-    ranges: list[float] = []
-    speeds: list[float] = []
-    for t in times:
-        rho, rho_dot = relative_state(chaser, target, float(t))
-        ranges.append(float(math.hypot(rho[0], rho[1]) / 1e3))
-        speeds.append(float(math.hypot(rho_dot[0], rho_dot[1])))
+    ranges, speeds = capture_envelope_series(chaser, target, times)
 
     windows = capture_windows(
         chaser,

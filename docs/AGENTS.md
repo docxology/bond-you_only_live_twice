@@ -128,6 +128,7 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 uv run ruff check src/ scripts/ tests/ && uv run ruff format --check src/ scripts/ tests/
 uv run mypy src/ scripts/
 uv run python scripts/00_preflight.py     # protocol surface still intact
+uv run python scripts/vendor.py --check   # vendored bond-api bytes still match
 rg -n "template[_]code_project" .          # exemplar lineage must be zero
 git status --short                          # clean after commit
 ```

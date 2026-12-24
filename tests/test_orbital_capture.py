@@ -13,6 +13,7 @@ import pytest
 
 from you_only_live_twice.orbital_capture import (
     CaptureWindow,
+    capture_envelope_series,
     capture_windows,
     phasing_lead_angle,
     phasing_wait_time,
@@ -51,6 +52,20 @@ def test_velocity_matching_budget_matches_relative_speed() -> None:
     t = 1000.0
     budget = velocity_matching_budget(chaser, target, t)
     assert budget == pytest.approx(relative_speed(chaser, target, t), rel=1e-9)
+
+
+def test_capture_envelope_series_uses_full_3d_geometry() -> None:
+    """The plotted series must be the 3-D norms the capture solver uses."""
+    chaser, target = _orbits()
+    times = [0.0, 3600.0, 7200.0]
+    ranges, speeds = capture_envelope_series(chaser, target, times)
+    for t, rng_km, speed_m_s in zip(times, ranges, speeds):
+        rho, rho_dot = relative_state(chaser, target, t)
+        assert rng_km == pytest.approx(float(np.linalg.norm(rho)) / 1e3, rel=1e-12)
+        assert speed_m_s == pytest.approx(float(np.linalg.norm(rho_dot)), rel=1e-12)
+    rho, _ = relative_state(chaser, target, 3600.0)
+    projected_km = math.hypot(rho[0], rho[1]) / 1e3
+    assert ranges[1] > projected_km + 1.0  # near-polar orbits have a large z term
 
 
 def test_capture_windows_reports_and_is_deterministic() -> None:
