@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import platform
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -32,7 +33,7 @@ from you_only_live_twice.scenario import (
     solve_mission,
 )
 
-__all__ = ["generate_variables", "load_mission_config"]
+__all__ = ["generate_variables", "hydrate_sections", "load_mission_config"]
 
 #: Path used by scripts when run from the package root.
 _DEFAULT_CONFIG = (
@@ -254,3 +255,27 @@ def _fmt(value: Any) -> str:
     if value is None:
         return "N/A"
     return str(value)
+
+
+_TOKEN_PATTERN = re.compile(r"{{\s*([A-Z0-9_]+)\s*}}")
+
+
+def hydrate_sections(source_dir: Path, variables: dict[str, str]) -> dict[str, str]:
+    """Substitute every ``{{TOKEN}}`` in the numbered manuscript sections.
+
+    Returns a ``{filename: hydrated_markdown}`` mapping for each
+    ``[0-9]*.md`` section in ``source_dir``. Raises ``KeyError`` if a section
+    references a token missing from ``variables``.
+    """
+    hydrated: dict[str, str] = {}
+    for path in sorted(source_dir.glob("[0-9]*.md")):
+        text = path.read_text(encoding="utf-8")
+
+        def replace(match: re.Match[str], _name: str = path.name) -> str:
+            token = match.group(1)
+            if token not in variables:
+                raise KeyError(f"unresolved manuscript token {token!r} in {_name}")
+            return variables[token]
+
+        hydrated[path.name] = _TOKEN_PATTERN.sub(replace, text)
+    return hydrated

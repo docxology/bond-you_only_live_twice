@@ -56,6 +56,14 @@ def test_generate_manuscript_variables_writes_json() -> None:
     proc = _run("z_generate_manuscript_variables.py")
     assert proc.returncode == 0, proc.stderr
     assert (_ROOT / "output" / "data" / "manuscript_variables.json").is_file()
+    render_dir = _ROOT / "output" / "manuscript"
+    for name in ("config.yaml", "references.bib", "preamble.md"):
+        assert (render_dir / name).is_file(), name
+    hydrated = sorted(render_dir.glob("[0-9][0-9]_*.md"))
+    assert hydrated
+    for path in hydrated:
+        text = path.read_text(encoding="utf-8")
+        assert "{{" not in text, f"unresolved token in {path.name}"
 
 
 def test_render_figures_writes_pngs() -> None:
