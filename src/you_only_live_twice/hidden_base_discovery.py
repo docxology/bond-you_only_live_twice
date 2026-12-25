@@ -259,6 +259,7 @@ def build_discovery_scene(
             "beta": beta,
             "rf_power": rf_power,
             "rf_decay_cells": rf_decay_cells,
+            "rf_noise": rf_noise,
             "seed": seed,
         },
     }

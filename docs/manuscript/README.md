@@ -24,24 +24,33 @@ Sidecars: `config.yaml` (paper identity and scenario parameters),
 
 ## Render
 
-Render the hydrated sections to a PDF with Pandoc and XeLaTeX:
+The numbered sections contain literal `{{TOKEN}}` placeholders, so generate the
+figures, hydrate the sections, and then render the hydrated copies with Pandoc
+and XeLaTeX:
 
 ```bash
-cd docs/manuscript
+uv run python scripts/render_figures.py
+uv run python scripts/z_generate_manuscript_variables.py
+cd output/manuscript
 pandoc --standalone --fail-if-warnings --pdf-engine=xelatex \
-  --metadata-file=config.yaml \
+  --metadata-file=config.yaml --filter pandoc-crossref \
   --citeproc --bibliography=references.bib \
+  --include-in-header=preamble.md \
   [0-9][0-9]_*.md -o working-draft.pdf
 ```
 
-Prerequisites: Pandoc with `--citeproc`, a XeLaTeX installation, plus
-`config.yaml` and `references.bib` in this directory. Output:
-`docs/manuscript/working-draft.pdf`.
+Prerequisites: Pandoc with `--citeproc`, `pandoc-crossref`, and a XeLaTeX
+installation. Output: `output/manuscript/working-draft.pdf`.
 
 ## Generated output and fixture roles
 
-`output/manuscript/` (when present) is the generated render target: the
-token-hydrated copies written by `scripts/z_generate_manuscript_variables.py`.
-It is git-ignored, regenerable output and never a source copy — edit the
-sections here, not there. This repository carries no `_template_resources/` or
-other fixture manuscript tree.
+`scripts/z_generate_manuscript_variables.py` writes two git-ignored,
+regenerable artifacts:
+
+- `output/data/manuscript_variables.json` — the raw `{TOKEN: value}` map;
+- `output/manuscript/` — the token-hydrated numbered sections, plus copies of
+  `config.yaml`, `references.bib`, and `preamble.md`, ready for Pandoc.
+
+Never edit either output directly — edit the sections in `docs/manuscript/`
+and regenerate. This repository carries no `_template_resources/` or other
+fixture manuscript tree.

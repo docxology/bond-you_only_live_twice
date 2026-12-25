@@ -170,24 +170,49 @@ def dominant_period_hours(
     series: np.ndarray,
     min_hours: float = 8.0,
     max_hours: float = 192.0,
+    base_period_hours: float | None = None,
+    peak_tolerance: float = 0.9,
 ) -> float:
     """Estimated dominant periodicity of an hourly series, in hours.
 
     Finds the lag (in whole hours) that maximizes autocorrelation within the
     plausible operational range ``[min_hours, max_hours]``. Returns NaN when the
     series shows no meaningful periodicity (all-zero).
+
+    Harmonic aliasing: a diurnal envelope with morning and evening peaks is
+    nearly as periodic at half a day as at a full day. When
+    ``base_period_hours`` is supplied (e.g. ``24.0`` for pattern-of-life
+    summaries), candidate lags are restricted to whole multiples of that base
+    and the smallest candidate whose autocorrelation is within
+    ``peak_tolerance`` of the best candidate is returned. That selects the
+    fundamental period rather than a sub-day harmonic or an off-fundamental
+    global maximum. Without a base, the global autocorrelation maximum is
+    returned.
     """
     series = np.asarray(series, dtype=float)
     if float(series.max()) <= 0.0:
         return float("nan")
     max_lag = int(min(max_hours, len(series) - 1))
     min_lag = int(max(1, math.ceil(min_hours)))
-    acf = aggregate_autocorrelation(series, max_lag=max_lag)
-    search = acf[min_lag : max_lag + 1]
-    if search.size == 0:
+    if base_period_hours is None:
+        lags = list(range(min_lag, max_lag + 1))
+    else:
+        step = math.ceil(base_period_hours)
+        if step <= 0:
+            raise ValueError("base_period_hours must be positive")
+        lags = [lag for lag in range(step, max_lag + 1, step) if lag >= min_lag]
+    if not lags:
         return float("nan")
-    best = min_lag + int(np.argmax(search))
-    return float(best)
+    acf = aggregate_autocorrelation(series, max_lag=max_lag)
+    values = [float(acf[lag]) for lag in lags]
+    best = max(values)
+    if base_period_hours is None:
+        return float(lags[int(np.argmax(values))])
+    threshold = best * peak_tolerance
+    for lag, value in zip(lags, values):
+        if value >= threshold:
+            return float(lag)
+    return float(lags[int(np.argmax(values))])
 
 
 def peak_activity_windows(
@@ -253,12 +278,16 @@ def pattern_summary(
 
     Returns a dict of the headline metrics: histogram, daily profile, dominant
     period, peak windows, duty cycle, tempo, and event counts by kind. The
-    dominant period is measured on the full ``num_days * 24`` hourly series,
-    so diurnal (24 h) and weekly (168 h) periods are within the search range.
+    dominant period is measured on the full ``num_days * 24`` hourly series and
+    prefers the fundamental diurnal period over sub-day harmonics. A weekly
+    (168 h) lag is evaluated only when the series has more than 168 hourly bins;
+    the seven-day default therefore reaches at most lag 167.
     """
     hist = hourly_histogram(events, num_days=num_days)
     profile = daily_activity_profile(events, num_days=num_days)
-    period = dominant_period_hours(hist)
+    period = dominant_period_hours(
+        hist, base_period_hours=24.0 if hist.size >= 48 else None
+    )
     by_kind: dict[str, int] = {}
     for kind in ACTIVITY_KINDS:
         by_kind[kind] = sum(1 for e in events if e.kind == kind)

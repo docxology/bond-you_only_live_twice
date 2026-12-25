@@ -157,6 +157,32 @@ def test_pattern_summary_reports_diurnal_period() -> None:
     assert summary["dominant_period_hours"] == pytest.approx(24.0, abs=0.5)
 
 
+def test_canonical_scenario_reports_diurnal_period() -> None:
+    """The injected diurnal envelope must report 24 h, not a 12 h/36 h artifact."""
+    from you_only_live_twice.scenario import build_scenario
+
+    summary = pattern_summary(build_scenario()["activity"])
+    assert summary["dominant_period_hours"] == pytest.approx(24.0, abs=0.5)
+
+
+def test_dominant_period_prefers_fundamental_with_base_period() -> None:
+    """Restricting to base-period multiples rejects sub-day harmonic aliasing."""
+    hist = np.zeros(168)
+    # Two nearly equal daily peaks produce a strong half-day correlation too.
+    for day in range(7):
+        hist[day * 24 + 8] = 5.0
+        hist[day * 24 + 20] = 4.0
+    assert dominant_period_hours(hist, base_period_hours=24.0) == pytest.approx(24.0)
+    period = pattern_summary(
+        tuple(
+            BaseActivity(float(day * 86400 + hour * 3600), "ingress")
+            for day in range(7)
+            for hour in (8, 20)
+        )
+    )["dominant_period_hours"]
+    assert period == pytest.approx(24.0, abs=0.5)
+
+
 def test_build_schedule_rejects_non_week_horizon() -> None:
     with pytest.raises(ValueError, match="seven-day"):
         build_weekly_activity_schedule(num_days=8)
@@ -195,6 +221,13 @@ def test_dominant_period_hours_empty_search_returns_nan() -> None:
     """A search window with no valid lags (max < min) must yield NaN, not a bogus period."""
     series = np.ones(100)
     assert np.isnan(dominant_period_hours(series, min_hours=5.0, max_hours=3.0))
+
+
+def test_dominant_period_hours_rejects_non_positive_base_period() -> None:
+    series = np.zeros(48)
+    series[0] = 1.0
+    with pytest.raises(ValueError, match="base_period_hours"):
+        dominant_period_hours(series, base_period_hours=0.0)
 
 
 def test_duty_cycle_empty_histogram_is_zero() -> None:

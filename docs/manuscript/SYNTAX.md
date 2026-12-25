@@ -16,10 +16,11 @@ The pipeline:
 1. `scripts/z_generate_manuscript_variables.py` calls
    `src/you_only_live_twice/manuscript_variables.py::generate_variables()`.
 2. It writes the full `{TOKEN: value}` map to
-   `output/data/manuscript_variables.json`.
+   `output/data/manuscript_variables.json` and the hydrated numbered sections
+   (plus the Pandoc sidecars) to `output/manuscript/`.
 3. Prose in `[0-9]*.md` refers to tokens as `{{TOKEN}}`, which are substituted
-   at render time. Every token used in a numbered section must exist in the
-   generated map (enforced by a live cross-reference test).
+   by the hydration step. Every token used in a numbered section must exist in
+   the generated map (enforced by a live cross-reference test).
 
 Example of adding a token: add a key to `generate_variables()`, add an
 assertion in `tests/test_manuscript_variables.py`, then reference `{{MY_TOKEN}}`
@@ -30,7 +31,7 @@ in prose.
 Figures are referenced with Pandoc image syntax plus a `#fig:` label:
 
 ```markdown
-![Caption.](../output/figures/rendezvous_windows.png){#fig:rendezvous}
+![Caption.](../../output/figures/rendezvous_windows.png){#fig:rendezvous}
 ```
 
 and cross-referenced in prose as `[@fig:rendezvous]` (parenthetical) or

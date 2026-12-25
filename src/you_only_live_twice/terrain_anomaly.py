@@ -223,8 +223,8 @@ def detect_concealed_lair(
     :class:`LairRegion` sorted by descending fused score, and ``meta`` carries
     the fused score map and the Z-maps for downstream figure / reporting use.
     """
-    thermal_mask, thermal_z = thermal_anomaly_mask(thermal)
-    terrain_mask, terrain_z = terrain_anomaly_mask(elevation)
+    thermal_mask, thermal_z = thermal_anomaly_mask(thermal, z_threshold=z_threshold)
+    terrain_mask, terrain_z = terrain_anomaly_mask(elevation, z_threshold=z_threshold)
     fused = fuse_anomaly_scores(thermal_z, terrain_z, thermal_weight, terrain_weight)
 
     union = thermal_mask | terrain_mask

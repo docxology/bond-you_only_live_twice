@@ -52,4 +52,5 @@ The eight figures live under `output/figures/` and are cross-referenced with
 2. Add/adjust any token in `manuscript_variables.generate_variables()` and the
    matching assertion in `tests/test_manuscript_variables.py`.
 3. Reference the token in prose as `{{TOKEN}}`.
-4. Re-run `scripts/z_generate_manuscript_variables.py` to refresh the JSON map.
+4. Re-run `scripts/z_generate_manuscript_variables.py` to refresh the JSON map
+   and the hydrated render tree under `output/manuscript/`.

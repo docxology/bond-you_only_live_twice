@@ -13,7 +13,7 @@ at a target elevation of {{RENDEZVOUS_FIRST_ELEV_DEG}}°. Figure
 [@fig:rendezvous] shows the slant-range and elevation evolution with the
 accepted window shaded.
 
-![Rendezvous geometry: slant range (top) and target elevation (bottom) vs time, with the viable window shaded.](../output/figures/rendezvous_windows.png){#fig:rendezvous}
+![Rendezvous geometry: slant range (top) and target elevation (bottom) vs time, with the viable window shaded.](../../output/figures/rendezvous_windows.png){#fig:rendezvous}
 
 For an intercept, a coplanar Hohmann transfer burns a total of
 {{RENDEZVOUS_DELTA_V_M_S}} m/s and takes {{RENDEZVOUS_TRANSFER_TIME_S}}
@@ -30,7 +30,7 @@ requires a {{CAPTURE_PHASING_LEAD_DEG}}° lead angle, reached after a
 {{CAPTURE_PHASING_WAIT_S}} second wait. Figure [@fig:capture] shows the range
 and relative-speed profile with the capture window shaded.
 
-![Orbital capture: slant range (top) and relative speed (bottom) vs time, with the grapple window shaded.](../output/figures/orbital_capture.png){#fig:capture}
+![Orbital capture: slant range (top) and relative speed (bottom) vs time, with the grapple window shaded.](../../output/figures/orbital_capture.png){#fig:capture}
 
 ## Concealed-lair detection
 
@@ -51,7 +51,7 @@ the rim of a carved shelf where the discontinuity against the smooth background
 model is largest, not at its centroid. The detector localizes the *facility*,
 not its centre point, and only the first of those claims is supported here.
 
-![Concealed-lair detection: thermal scene, terrain scene, and fused anomaly score with the top candidate region marked.](../output/figures/concealed_lair_detection.png){#fig:lair}
+![Concealed-lair detection: thermal scene, terrain scene, and fused anomaly score with the top candidate region marked.](../../output/figures/concealed_lair_detection.png){#fig:lair}
 
 ## Hidden-base discovery
 
@@ -92,7 +92,7 @@ probability {{DISCOVERY_P_FIRST_10}}. Figure [@fig:discovery] shows the
 posterior map with the injected footprint, the injected centre, and the
 posterior peak marked separately.
 
-![Hidden-base discovery: posterior probability map with the injected lair footprint, the injected centre (ground truth) and the posterior peak (estimate) marked separately.](../output/figures/hidden_base_discovery.png){#fig:discovery}
+![Hidden-base discovery: posterior probability map with the injected lair footprint, the injected centre (ground truth) and the posterior peak (estimate) marked separately.](../../output/figures/hidden_base_discovery.png){#fig:discovery}
 
 ## Infiltration planning
 
@@ -105,7 +105,7 @@ of {{INFILTRATION_EXPOSURE}} over {{INFILTRATION_EXPANDED}} expanded cells.
 Figure
 [@fig:infiltration] shows the cost field and the optimal route.
 
-![Infiltration route: movement-cost field with the optimal route (red), entry (green), lair (cyan) and guard posts (orange).](../output/figures/infiltration_route.png){#fig:infiltration}
+![Infiltration route: movement-cost field with the optimal route (red), entry (green), lair (cyan) and guard posts (orange).](../../output/figures/infiltration_route.png){#fig:infiltration}
 
 ## Emitter localization
 
@@ -119,7 +119,7 @@ model returns by construction. Figure [@fig:emitter] shows the sensor ring, the
 range-difference hyperbolae converging on the injected transmitter, and the
 converged fix, imagery candidate and injected truth marked separately.
 
-![Emitter localization: TDOA sensor ring with the range-difference hyperbolae (grey), the converged fix (+), the injected emitter (×) and the imagery-derived candidate (○).](../output/figures/emitter_localization.png){#fig:emitter}
+![Emitter localization: TDOA sensor ring with the range-difference hyperbolae (grey), the converged fix (+), the injected emitter (×) and the imagery-derived candidate (○).](../../output/figures/emitter_localization.png){#fig:emitter}
 
 A single operating point is not an accuracy envelope, so the deterministic
 sweep of {{EMITTER_SWEEP_POINTS}} timing-jitter levels — each averaged over
@@ -131,7 +131,7 @@ sweeping σₜ over ({{EMITTER_SWEEP_LEVELS_NS}}) ns gives mean errors of
 {{SETUP_EMITTER_SWEEP_MAX_NS}} ns — a monotone envelope for this geometry,
 reported through Figure [@fig:emitter-envelope] rather than asserted.
 
-![Emitter accuracy envelope: mean localisation error vs receiver timing jitter σₜ.](../output/figures/emitter_error_sweep.png){#fig:emitter-envelope}
+![Emitter accuracy envelope: mean localisation error vs receiver timing jitter σₜ.](../../output/figures/emitter_error_sweep.png){#fig:emitter-envelope}
 
 The radio and imagery chains share no measurement, so comparing them is a
 genuine cross-modal check, and they do **not** agree on a cell: the TDOA fix
@@ -152,7 +152,7 @@ A week of {{PATTERN_NUM_EVENTS}} base events resolves into
 [@fig:pattern] visualizes the weekly and daily rhythms with the peak windows
 shaded.
 
-![Pattern of life: weekly activity histogram (top) and mean daily profile with detected peak windows (bottom).](../output/figures/pattern_of_life.png){#fig:pattern}
+![Pattern of life: weekly activity histogram (top) and mean daily profile with detected peak windows (bottom).](../../output/figures/pattern_of_life.png){#fig:pattern}
 
 ## End-to-end mission
 

@@ -20,18 +20,21 @@ measured outputs, not a publication edition.
 
 ## Location
 
-`docs/manuscript/` — canonical and maintained. The data-role counterpart is the
-generated render tree `output/manuscript/` (written when the render script
-runs), which is git-ignored output and never a source copy; this repository has
-no `_template_resources/` fixture.
+`docs/manuscript/` — canonical and maintained. The generated counterparts are
+`output/data/manuscript_variables.json` (the raw `{TOKEN: value}` map) and
+`output/manuscript/` (the token-hydrated numbered sections plus Pandoc
+sidecars), both written by `scripts/z_generate_manuscript_variables.py`. They
+are git-ignored output and never a source copy; this repository has no
+`_template_resources/` fixture.
 
 ## Evidence boundary
 
 The report is derived from this package's own deterministic computation: every
 measured number in the sections is a `{{TOKEN}}` produced by
 `src/you_only_live_twice/manuscript_variables.py` from
-`docs/manuscript/config.yaml` plus the canonical scenario solution, and
-resolved by `scripts/z_generate_manuscript_variables.py`. No external dataset,
+`docs/manuscript/config.yaml` plus the canonical scenario solution, written as
+JSON and hydrated into `output/manuscript/` by
+`scripts/z_generate_manuscript_variables.py`. No external dataset,
 survey, or independent experiment is reported. The evidence for this record is
 the tracked `docs/manuscript/` tree and `CITATION.cff` at the revision above;
 the package's tests, not this record, are the authority on whether those

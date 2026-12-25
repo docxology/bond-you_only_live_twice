@@ -216,6 +216,25 @@ def test_detect_concealed_lair_min_cells_filters() -> None:
     assert len(regions_large) < len(regions_big)
 
 
+def test_detect_concealed_lair_applies_z_threshold() -> None:
+    """The public z_threshold must reach both anomaly masks, not be ignored."""
+    scene = build_volcano_scene(seed=1967)
+    regions_low, meta_low = detect_concealed_lair(
+        scene["thermal"], scene["elevation"], z_threshold=1.5
+    )
+    regions_high, meta_high = detect_concealed_lair(
+        scene["thermal"], scene["elevation"], z_threshold=50.0
+    )
+    assert len(regions_low) > 0
+    assert len(regions_high) == 0
+    assert meta_high["num_components"] == 0
+
+    expected_thermal_mask, _ = thermal_anomaly_mask(scene["thermal"], z_threshold=1.5)
+    expected_terrain_mask, _ = terrain_anomaly_mask(scene["elevation"], z_threshold=1.5)
+    np.testing.assert_array_equal(meta_low["thermal_mask"], expected_thermal_mask)
+    np.testing.assert_array_equal(meta_low["terrain_mask"], expected_terrain_mask)
+
+
 def test_lair_region_area_and_contains() -> None:
     region = LairRegion(
         row0=1,

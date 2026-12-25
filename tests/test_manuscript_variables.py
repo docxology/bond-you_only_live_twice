@@ -11,14 +11,19 @@ from pathlib import Path
 
 import pytest
 
+from you_only_live_twice.figures import FIGURE_FILENAMES
 from you_only_live_twice.manuscript_variables import (
     _fmt,
     generate_variables,
+    hydrate_sections,
     load_mission_config,
 )
 
 #: Maintained manuscript source directory (sibling of tests/, under docs/).
 _MANUSCRIPT = Path(__file__).resolve().parent.parent / "docs" / "manuscript"
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+
+_LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def test_generate_variables_returns_string_map() -> None:
@@ -76,6 +81,43 @@ def test_all_manuscript_tokens_are_generated() -> None:
                 missing.add(token)
     assert used > 0, "no tokens found in numbered manuscript sections"
     assert not missing, f"tokens used in prose but not generated: {sorted(missing)}"
+
+
+def test_manuscript_relative_links_resolve() -> None:
+    """Every relative link is either an existing source file or a known figure."""
+    figures_dir = (_REPO_ROOT / "output" / "figures").resolve()
+    broken: list[tuple[str, str]] = []
+    for path in sorted(_MANUSCRIPT.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        for match in _LINK_PATTERN.finditer(text):
+            target = match.group(1)
+            if target.startswith(("http://", "https://", "#", "mailto:")):
+                continue
+            resolved = (path.parent / target).resolve()
+            if resolved.parent == figures_dir:
+                if resolved.name not in FIGURE_FILENAMES:
+                    broken.append((path.name, target))
+            elif not resolved.is_file():
+                broken.append((path.name, target))
+    assert not broken, f"broken relative manuscript links: {broken}"
+
+
+def test_hydrate_sections_resolves_every_token() -> None:
+    variables = generate_variables(now="2026-08-04")
+    hydrated = hydrate_sections(_MANUSCRIPT, variables)
+    assert hydrated
+    token_pattern = re.compile(r"{{\s*[A-Z0-9_]+\s*}}")
+    for name, text in hydrated.items():
+        assert not token_pattern.search(text), f"unresolved token in {name}"
+        assert "{{" not in text, f"unresolved placeholder in {name}"
+
+
+def test_hydrate_sections_rejects_missing_token(tmp_path: Path) -> None:
+    (tmp_path / "01_probe.md").write_text(
+        "value: {{MISSING_TOKEN}}\n", encoding="utf-8"
+    )
+    with pytest.raises(KeyError, match="MISSING_TOKEN"):
+        hydrate_sections(tmp_path, {})
 
 
 def test_generate_variables_default_now_is_fixed() -> None:

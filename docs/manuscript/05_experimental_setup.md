@@ -5,8 +5,8 @@ every input as a named constant and assembles them into one JSON descriptor.
 That descriptor is simultaneously (a) the object the provenance `input_hash` is
 taken over and (b) the source of the parameter tokens in the tables below, so a
 parameter reported here cannot drift from the parameter actually simulated.
-Paper identity is declared in `manuscript/config.yaml`; all derived values are
-computed by `src/you_only_live_twice/manuscript_variables.py`.
+Paper identity is declared in `docs/manuscript/config.yaml`; all derived values
+are computed by `src/you_only_live_twice/manuscript_variables.py`.
 
 ## Mission identity
 
@@ -55,12 +55,14 @@ computed by `src/you_only_live_twice/manuscript_variables.py`.
 
 The manuscript is rendered entirely from the deterministic scenario:
 
-1. `scripts/z_generate_manuscript_variables.py` writes
-   `output/data/manuscript_variables.json` ({{BOND_NUM_DATACLASSES}} protocol
-   dataclasses, {{BOND_NUM_PROVIDER_METHODS}} provider methods).
+1. `scripts/z_generate_manuscript_variables.py` writes the token map to
+   `output/data/manuscript_variables.json` and the token-hydrated sections to
+   `output/manuscript/` ({{BOND_NUM_DATACLASSES}} protocol dataclasses,
+   {{BOND_NUM_PROVIDER_METHODS}} provider methods).
 2. `scripts/render_figures.py` writes the {{NUM_FIGURES}} figures under
    `output/figures/`.
-3. Prose substitutes every token reference with its computed value, so numbers stay in lock-step with the scenario.
+3. Pandoc renders the hydrated sections from `output/manuscript/`, so numbers
+   and figures stay in lock-step with the scenario.
 
 ## Software environment
 

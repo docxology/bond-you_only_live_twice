@@ -100,6 +100,14 @@ VOLCANO_SIZE_CELLS = 64
 VOLCANO_CONE_RADIUS_CELLS = 20.0
 VOLCANO_CONE_HEIGHT_M = 2_000.0
 VOLCANO_LAIR_HEAT_K = 25.0
+VOLCANO_LAIR_RADIUS_CELLS = 5.0
+#: Displacement of the lair from the cone centre, in cells (lower-right flank).
+VOLCANO_LAIR_OFFSET_CELLS = (
+    VOLCANO_CONE_RADIUS_CELLS * 0.5,
+    VOLCANO_CONE_RADIUS_CELLS * 0.5,
+)
+VOLCANO_THERMAL_NOISE_KELVIN = 1.5
+VOLCANO_TERRAIN_NOISE_M = 6.0
 
 #: Base activity schedule.
 ACTIVITY_RATE_PER_HOUR = 4.0
@@ -183,7 +191,11 @@ def build_scenario() -> dict[str, Any]:
         size=VOLCANO_SIZE_CELLS,
         cone_radius_cells=VOLCANO_CONE_RADIUS_CELLS,
         cone_height_m=VOLCANO_CONE_HEIGHT_M,
+        lair_radius_cells=VOLCANO_LAIR_RADIUS_CELLS,
         lair_heat_kelvin=VOLCANO_LAIR_HEAT_K,
+        thermal_noise_kelvin=VOLCANO_THERMAL_NOISE_KELVIN,
+        terrain_noise_m=VOLCANO_TERRAIN_NOISE_M,
+        lair_offset_cells=VOLCANO_LAIR_OFFSET_CELLS,
         seed=SEED,
     )
     activity: tuple[BaseActivity, ...] = build_weekly_activity_schedule(
@@ -566,7 +578,11 @@ def _scenario_descriptor() -> dict[str, Any]:
             "size": VOLCANO_SIZE_CELLS,
             "cone_radius_cells": VOLCANO_CONE_RADIUS_CELLS,
             "cone_height_m": VOLCANO_CONE_HEIGHT_M,
+            "lair_radius_cells": VOLCANO_LAIR_RADIUS_CELLS,
             "lair_heat_kelvin": VOLCANO_LAIR_HEAT_K,
+            "lair_offset_cells": list(VOLCANO_LAIR_OFFSET_CELLS),
+            "thermal_noise_kelvin": VOLCANO_THERMAL_NOISE_KELVIN,
+            "terrain_noise_m": VOLCANO_TERRAIN_NOISE_M,
         },
         "activity": {
             "base_rate_per_hour": ACTIVITY_RATE_PER_HOUR,
@@ -582,6 +598,8 @@ def _scenario_descriptor() -> dict[str, Any]:
             "mu_hot": DISCOVERY_MU_HOT,
             "beta": DISCOVERY_BETA,
             "rf_power": DISCOVERY_RF_POWER,
+            "rf_decay_cells": DISCOVERY_RF_DECAY_CELLS,
+            "rf_noise": DISCOVERY_RF_NOISE,
         },
         "infiltration": {
             "slope_weight": INFIL_SLOPE_WEIGHT,

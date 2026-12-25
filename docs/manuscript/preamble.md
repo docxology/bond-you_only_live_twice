@@ -2,5 +2,9 @@
 \usepackage{amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\graphicspath{{../output/figures/}}
+\usepackage{newunicodechar}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{○}{\ensuremath{\circ}}
+\newunicodechar{ₜ}{\ensuremath{_t}}
+\graphicspath{{../../output/figures/}}
 \setlength{\parskip}{4pt}
