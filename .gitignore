@@ -13,6 +13,7 @@ __pycache__/
 
 # Regenerable artifacts (script smoke tests + figure runs leave the tree clean if ignored).
 output/
+output/manuscript/
 docs/_generated/
 
 # Build output the vendored copies' own builds write into vendor/.

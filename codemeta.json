@@ -1,0 +1,28 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "you_only_live_twice",
+  "description": "VOLCANO — special-agent mission software: orbital rendezvous windows, concealed-lair detection, pattern-of-life analysis.",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/docxology/bond-you_only_live_twice",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman",
+      "identifier": "https://orcid.org/0000-0001-6232-9096",
+      "affiliation": "Active Inference Institute"
+    }
+  ],
+  "programmingLanguage": "Python",
+  "keywords": [
+    "orbital mechanics",
+    "rendezvous windows",
+    "concealed lair",
+    "thermal anomaly",
+    "pattern of life",
+    "project bond"
+  ],
+  "dateCreated": "2026-08-04"
+}

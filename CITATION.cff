@@ -13,6 +13,7 @@ authors:
     email: daniel@activeinference.institute
     orcid: "https://orcid.org/0000-0001-6232-9096"
     affiliation: Active Inference Institute
+repository-code: "https://github.com/docxology/bond-you_only_live_twice"
 keywords:
   - orbital mechanics
   - rendezvous windows
