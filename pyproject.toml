@@ -80,7 +80,7 @@ exclude_lines = [
 # gate: strict-ish typing, explicit package bases, ignore missing stubs.
 # Vendored copies are a dependency; their bytes are bound by scripts/vendor.py.
 exclude = ["(^|/)vendor/"]
-python_version = "3.12"
+python_version = "3.11"
 mypy_path = ["src"]
 explicit_package_bases = true
 warn_return_any = true

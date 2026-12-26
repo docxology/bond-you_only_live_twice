@@ -49,6 +49,7 @@ def test_preflight_passes() -> None:
     proc = _run("00_preflight.py")
     assert proc.returncode == 0, proc.stderr
     assert "preflight OK" in proc.stdout
+    assert "all nine expected gadgets" in proc.stdout
     assert "PASS" in proc.stdout
 
 

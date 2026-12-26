@@ -1,7 +1,8 @@
 """Render the VOLCANO mission report figures under ``output/figures/``.
 
-Writes six deterministic PNGs (rendezvous windows, orbital capture, concealed-
-lair detection, hidden-base discovery, infiltration route, pattern of life) via
+Writes eight deterministic PNGs (rendezvous windows, orbital capture, concealed-
+lair detection, hidden-base discovery, infiltration route, pattern of life,
+emitter localization, emitter error sweep) via
 :mod:`you_only_live_twice.figures`. Exits 0 when every figure file is produced.
 """
 

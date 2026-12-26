@@ -152,10 +152,13 @@ def localize_tdoa(
             ) from exc
         x = x + step
         if float(np.linalg.norm(step)) < tol:
+            final_residuals, _final_jacobian = _residuals_and_jacobian(
+                x, sensor_positions, deltas
+            )
             return {
                 "estimate": x,
                 "iterations": _ + 1,
-                "residual_norm": float(np.linalg.norm(residuals)),
+                "residual_norm": float(np.linalg.norm(final_residuals)),
             }
     raise ValueError("TDOA Gauss-Newton failed to converge")
 

@@ -19,6 +19,20 @@ from bond_api.registry import GadgetRegistry
 
 from you_only_live_twice.mission import MissionProvider, register_gadgets
 
+EXPECTED_GADGETS = frozenset(
+    {
+        "rendezvous_solver",
+        "intercept_budget",
+        "capture_solver",
+        "lair_detector",
+        "discovery_engine",
+        "search_ranker",
+        "route_planner",
+        "emitter_locator",
+        "pattern_analyzer",
+    }
+)
+
 
 def main() -> int:
     surface = protocol_surface()
@@ -34,7 +48,10 @@ def main() -> int:
         ),
         ("film slug matches", provider.film == "you_only_live_twice"),
         ("brief resolves", len(provider.brief().objectives) == 6),
-        ("gadgets register", _gadget_count() > 0),
+        (
+            "gadgets register (all nine expected gadgets)",
+            _registered_gadget_names() == EXPECTED_GADGETS,
+        ),
     ]
     ok = True
     for label, passed in checks:
@@ -48,10 +65,10 @@ def main() -> int:
     return 0
 
 
-def _gadget_count() -> int:
+def _registered_gadget_names() -> frozenset[str]:
     registry = GadgetRegistry()
     register_gadgets(registry)
-    return len(registry.gadgets_for("you_only_live_twice"))
+    return frozenset(registry.gadgets_for("you_only_live_twice"))
 
 
 if __name__ == "__main__":

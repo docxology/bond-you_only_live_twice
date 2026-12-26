@@ -147,3 +147,17 @@ def test_orbital_period_consistency() -> None:
     v0 = relative_speed(chaser, chaser, t_s=0.0)
     v1 = relative_speed(chaser, chaser, t_s=period)
     assert v0 == pytest.approx(v1, abs=1e-9)
+
+
+def test_capture_windows_stay_inside_requested_span() -> None:
+    chaser = CircularOrbit.from_altitude(
+        550.0, inclination=math.radians(51.6), raan=0.0
+    )
+    target = CircularOrbit.from_altitude(
+        550.0, inclination=math.radians(51.6), raan=0.0
+    )
+    windows = capture_windows(chaser, target, t_start=0.0, t_end=90.0, dt=60.0)
+    assert windows
+    for window in windows:
+        assert 0.0 <= window.start_s <= window.end_s <= 90.0
+        assert window.end_s <= 90.0
