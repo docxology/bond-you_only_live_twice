@@ -24,6 +24,15 @@ exposed through the frozen BOND-API `MissionProvider` protocol.
 | `architecture.md` | Module-by-module description of `src/`, how the pieces compose through `scenario.py`, and how `mission.py` implements the frozen `MissionProvider` | When you need to know what a module actually computes |
 | `testing_philosophy.md` | The no-mock / real-data / determinism doctrine as it applies to these seven capabilities, and what each kind of test proves | Before writing or judging a test |
 | `_generated/` (gitignored) | Local scratch for measured test/coverage counts from a gate run | When you need a measured number — never hardcode one in prose |
+| `documentation-index.md` | Complete documentation index | When you need the full document map |
+| `verification.md` | Exact verification commands and expected outcomes | Before opening a PR or release |
+| `repository-standard.md` | Public-repository standard this repository follows | Before standard-compliance changes |
+| `guides/getting-started.md` | Setup and local checks | On a fresh checkout |
+| `guides/testing.md` | Tests, coverage floor, and CI | Before writing or running tests |
+| `guides/manuscript-rendering.md` | Token hydration and standard manuscript render contract | Before touching manuscript files |
+| `guides/versioning-and-releases.md` | Version consistency and release checklist | Before a release |
+| `api/README.md`, `api/index.md` | API reference organization and module/entry-point index | When using the package programmatically |
+| `releases/v0.1.0.md` | Release notes for v0.1.0 | When checking release contents |
 
 ## Documentation that lives outside this directory
 

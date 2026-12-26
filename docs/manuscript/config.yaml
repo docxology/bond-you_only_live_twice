@@ -24,6 +24,15 @@ publication:
   year: "2026"
   medium: "software repository (github.com/docxology/bond-you_only_live_twice)"
 
+# Repository-standard manuscript files: placeholder-free overview,
+# verification, and references sections. The original numbered token-driven
+# report remains under docs/manuscript/ and is hydrated by
+# scripts/z_generate_manuscript_variables.py into output/manuscript/.
+files:
+  - "standard_overview.md"
+  - "standard_verification.md"
+  - "standard_references.md"
+
 keywords:
   - "orbital mechanics"
   - "rendezvous windows"

@@ -1,0 +1,89 @@
+# Compliance profile for `bond-you_only_live_twice`.
+
+standard: docxology-public-repository-standard
+standard_version: "0.1.0"
+inherits: docxology/template
+
+required_files:
+  - README.md
+  - LICENSE
+  - CITATION.cff
+  - CHANGELOG.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - pyproject.toml
+  - docs/README.md
+  - docs/documentation-index.md
+  - docs/repository-standard.md
+  - docs/verification.md
+  - docs/manuscript/README.md
+  - docs/manuscript/config.yaml
+  - docs/manuscript/references.bib
+  - docs/api/README.md
+
+required_directories:
+  - docs
+  - docs/manuscript
+  - docs/api
+  - docs/guides
+  - tests
+  - .github/workflows
+
+recommended_files:
+  - codemeta.json
+  - compliance_profile.yaml
+  - run.sh
+  - docs/releases/v0.1.0.md
+
+tests:
+  minimum_test_files: 1
+  command: "uv run pytest tests/ --cov=src --cov-fail-under=90"
+
+manuscript:
+  root: docs/manuscript
+  config: docs/manuscript/config.yaml
+  bibliography: docs/manuscript/references.bib
+  render_manifest: output/manuscript/render_manifest.json
+  files:
+    - standard_overview.md
+    - standard_verification.md
+    - standard_references.md
+  original_token_hydrated_sections:
+    - 00_abstract.md
+    - 01_introduction.md
+    - 02_methodology.md
+    - 03_results.md
+    - 04_conclusion.md
+    - 05_experimental_setup.md
+    - 06_reproducibility.md
+    - 07_scope_and_related_work.md
+    - 99_references.md
+  token_hydrator: scripts/z_generate_manuscript_variables.py
+  contract: >-
+    The original numbered sections remain the maintained token-driven report,
+    hydrated by scripts/z_generate_manuscript_variables.py into
+    output/manuscript/. Because those preserved sources intentionally contain
+    `{{TOKEN}}` placeholders, docs/manuscript/config.yaml `files` lists the
+    placeholder-free standard overview, verification, and references sections
+    that satisfy the repository-standard manuscript render contract while
+    keeping the original token sources and hydration workflow intact.
+
+versioning:
+  scheme: semver-or-calver
+  sources:
+    - pyproject.toml
+    - CITATION.cff
+    - CHANGELOG.md
+    - src/you_only_live_twice/__init__.py
+
+api_docs:
+  directory: docs/api
+  generated_index: docs/api/index.md
+  command: "test -s docs/api/index.md && test -s docs/api/README.md"
+
+severity_levels:
+  - critical
+  - major
+  - medium
+  - minor
+  - ambitious

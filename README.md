@@ -141,6 +141,11 @@ Deterministic: fixed seed 1967, no wall-clock in persisted artifacts, real
 computation only (no mocks). Published at
 `github.com/docxology/bond-you_only_live_twice`.
 
+## License
+
+MIT License — see [LICENSE](LICENSE). Citation metadata is in
+[CITATION.cff](CITATION.cff) and [docs/package-maintenance.md](docs/package-maintenance.md).
+
 ## Documentation
 
 | Read | For |
