@@ -163,3 +163,16 @@ def test_tdoa_error_sweep_is_deterministic_and_monotone() -> None:
     assert errors == sorted(errors), errors
     # The canonical operating point (1e-8 s) sits inside this envelope.
     assert a[1]["error_m"] > 0.0
+
+
+def test_returned_residual_norm_matches_returned_estimate() -> None:
+    sensors = _sensors()
+    true = (5000.0, -3000.0)
+    deltas = tdoa_measurements(sensors, true)
+    result = localize_tdoa(sensors, deltas, x0=np.array([2000.0, 1000.0]), tol=1e-2)
+    recomputed = (
+        tdoa_measurements(sensors, tuple(float(v) for v in result["estimate"])) - deltas
+    )
+    assert result["residual_norm"] == pytest.approx(
+        float(np.linalg.norm(recomputed)), rel=1e-9, abs=1e-6
+    )

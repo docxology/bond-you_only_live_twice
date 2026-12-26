@@ -158,6 +158,7 @@ def capture_windows(
     max_range_m = max_range_km * 1e3
 
     times = np.arange(t_start, t_end + dt, dt)
+    times = times[times <= float(t_end) + 1e-9 * max(1.0, abs(float(t_end)))]
     inside: list[bool] = []
     for t in times:
         rho, rho_dot = relative_state(chaser, target, float(t), mu)
@@ -183,7 +184,7 @@ def capture_windows(
             best_range_m = min(best_range_m, rng)
             best_speed_m_s = min(best_speed_m_s, speed)
             j += 1
-        end = float(times[j - 1]) + float(dt)
+        end = min(float(times[j - 1]) + float(dt), float(t_end))
         windows.append(
             CaptureWindow(
                 start_s=start,
