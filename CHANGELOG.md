@@ -7,6 +7,11 @@ are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Bound rendezvous samples and window ends to the requested interval.
+- Include the `bond-api` README’s linked `TODO.md` in the vendor copy and its checks. The new upstream pin preserves all previously copied files.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

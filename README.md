@@ -44,7 +44,7 @@ found, routed into, and learned the rhythm of.
 
 | Capability | Module | Concept |
 | --- | --- | --- |
-| Rendezvous / intercept windows | `rendezvous_windows.py` | Two-body orbital mechanics: propagate circular orbits to ECI states, score line-of-sight range and elevation, find contiguous windows, Hohmann delta-v budget |
+| Rendezvous / intercept windows | `rendezvous_windows.py` | Two-body orbital mechanics: propagate circular orbits to ECI states, score line-of-sight range and elevation, find contiguous windows within the search interval, Hohmann delta-v budget |
 | Orbital capture & phasing | `orbital_capture.py` | Capture envelope (range **and** relative speed), velocity-matching grapple burn, phasing lead angle and wait time |
 | Concealed-lair detection | `terrain_anomaly.py` | Standardized-residual thermal (one-tailed) and terrain (magnitude) anomaly scoring against a smoothed background, fused and connected-component labelled |
 | Hidden-base discovery | `hidden_base_discovery.py` | Bayesian cue fusion (thermal / terrain / RF Gaussian likelihood ratios over a terrain-weighted prior), posterior map, deterministic search order, discovery curve, realised and posterior-expected search effort. Scored against the *injected* lair, never against the detector's own argmax |

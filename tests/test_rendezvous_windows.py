@@ -119,6 +119,79 @@ def test_find_rendezvous_windows_returns_windows() -> None:
         assert windows[0].start_s >= 0.0
 
 
+@pytest.mark.parametrize(
+    ("start", "end"), [(0.0, 90.0), (0.0, 120.0), (17.0, 42.0), (17.0, 137.0)]
+)
+def test_rendezvous_window_stops_at_search_end(start: float, end: float) -> None:
+    """Coincident orbits qualify throughout, including a partial last step."""
+    orbit = CircularOrbit.from_altitude(550.0)
+    windows = find_rendezvous_windows(
+        orbit, orbit, t_start=start, t_end=end, dt=60.0, min_elevation_deg=-1.0
+    )
+    assert windows == (RendezvousWindow(start, end, 0.0, 0.0),)
+
+
+def test_rendezvous_extrema_use_only_samples_in_the_requested_span() -> None:
+    """Approaching orbits would set both extrema at the out-of-bounds step."""
+    chaser = CircularOrbit.from_altitude(400.0)
+    target = CircularOrbit.from_altitude(400.0, inclination=math.pi, initial_phase=-0.3)
+
+    def geometry(t: float) -> tuple[float, float]:
+        position, velocity = circular_state(chaser, t)
+        other, _ = circular_state(target, t)
+        distance, elevation = range_and_elevation(position, velocity, other)
+        return distance / 1e3, math.degrees(elevation)
+
+    first, middle, last = (geometry(t) for t in (0.0, 60.0, 120.0))
+    assert first[0] > middle[0] > last[0]
+    assert first[1] < middle[1] < last[1]
+    # 4.3 / 0.1 rounds below 43, but 43 * 0.1 is exactly the endpoint.
+    for end, step, best in (
+        (90.0, 60.0, middle),
+        (120.0, 60.0, last),
+        (4.3, 0.1, geometry(4.3)),
+        (math.nextafter(4.3, 0.0), 0.1, geometry(4.2)),
+    ):
+        (window,) = find_rendezvous_windows(
+            chaser,
+            target,
+            t_end=end,
+            dt=step,
+            max_range_km=20_000.0,
+            min_elevation_deg=-90.0,
+        )
+        assert window.end_s == end
+        assert window.min_range_km == pytest.approx(best[0])
+        assert window.peak_elevation_deg == pytest.approx(best[1])
+
+    # Only the sample at 120 s qualifies. It cannot start a window at or
+    # beyond the end of either search.
+    for end in (90.0, 120.0):
+        assert (
+            find_rendezvous_windows(
+                chaser,
+                target,
+                t_end=end,
+                dt=60.0,
+                max_range_km=(middle[0] + last[0]) / 2,
+                min_elevation_deg=-90.0,
+            )
+            == ()
+        )
+
+
+def test_rendezvous_window_ends_at_first_failed_sample_and_can_reopen() -> None:
+    """Counter-rotating orbits meet again halfway through a period."""
+    chaser = CircularOrbit.from_altitude(400.0)
+    target = CircularOrbit.from_altitude(400.0, inclination=math.pi)
+    step = orbital_period(chaser.radius) / 6
+    end = 3.5 * step
+    windows = find_rendezvous_windows(
+        chaser, target, t_end=end, dt=step, min_elevation_deg=-90.0
+    )
+    assert [(w.start_s, w.end_s) for w in windows] == [(0.0, step), (3 * step, end)]
+
+
 def test_find_rendezvous_windows_empty_when_geometry_impossible() -> None:
     chaser = CircularOrbit.from_altitude(550.0, inclination=math.radians(98.2))
     target = CircularOrbit.from_altitude(800.0, inclination=math.radians(120.0))
