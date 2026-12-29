@@ -94,9 +94,9 @@ class CircularOrbit:
 class RendezvousWindow:
     """A contiguous window during which a rendezvous / intercept is possible.
 
-    Geometry satisfies ``range <= max_range`` and ``elevation >= min_elevation``
-    for the whole window. ``min_range_km`` is the closest approach reached and
-    ``peak_elevation_deg`` the highest target elevation over the window.
+    Each sample in the run satisfies ``range <= max_range`` and
+    ``elevation >= min_elevation``. The range and elevation extrema are
+    measured at those sample times.
     """
 
     start_s: float  #: window start, seconds since mission t0.
@@ -225,9 +225,9 @@ def find_rendezvous_windows(
 
     The search steps the clock from ``t_start`` to ``t_end`` in ``dt`` second
     steps, propagating both satellites and testing the line-of-sight geometry.
-    Window geometry (min range, peak elevation) is sampled at the step where it
-    is best inside each contiguous run, which keeps the result deterministic
-    and cheap.
+    A qualifying run ends at the next failed sample or at ``t_end``, whichever
+    comes first. A sample at ``t_end`` can contribute to an existing run's
+    extrema but cannot start a positive-duration window.
 
     Returns:
         A tuple of :class:`RendezvousWindow`, ordered by start time.
@@ -240,7 +240,10 @@ def find_rendezvous_windows(
     min_elevation = math.radians(min_elevation_deg)
 
     inside: list[bool] = []
-    times = np.arange(t_start, t_end + dt, dt)
+    # The quotient can round down even when the last grid point equals t_end.
+    steps = math.ceil((t_end - t_start) / dt)
+    times = t_start + np.arange(steps + 1, dtype=float) * dt
+    times = times[times <= t_end]
     for t in times:
         c_pos, c_vel = circular_state(chaser, float(t), mu)
         t_pos, _ = circular_state(target, float(t), mu)
@@ -250,7 +253,7 @@ def find_rendezvous_windows(
     windows: list[RendezvousWindow] = []
     i = 0
     n = len(times)
-    while i < n:
+    while i < n and times[i] < t_end:
         if not inside[i]:
             i += 1
             continue
@@ -265,7 +268,7 @@ def find_rendezvous_windows(
             best_range_m = min(best_range_m, rng)
             best_elev = max(best_elev, elev)
             j += 1
-        end = float(times[j - 1]) + float(dt)
+        end = float(times[j]) if j < n else float(t_end)
         windows.append(
             RendezvousWindow(
                 start_s=start,
