@@ -1037,7 +1037,7 @@ wheels = [
 
 [[package]]
 name = "you-only-live-twice"
-version = "0.1.0"
+version = "2026.12.29"
 source = { editable = "." }
 dependencies = [
     { name = "bond-api" },

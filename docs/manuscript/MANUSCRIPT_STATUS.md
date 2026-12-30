@@ -1,6 +1,6 @@
 # Manuscript Status — you_only_live_twice (VOLCANO)
 
-Repo type: PROJECT BOND film mission package (`you_only_live_twice` 0.1.0 — a
+Repo type: PROJECT BOND film mission package (`you_only_live_twice` 2026.12.29 — a
 deterministic mission-software package for *You Only Live Twice* (1967),
 mission codename **VOLCANO**; Python).
 

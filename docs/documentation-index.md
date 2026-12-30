@@ -1,6 +1,6 @@
 # Documentation index — bond-you_only_live_twice
 
-Index of all tracked documentation for `you_only_live_twice` (VOLCANO, v0.1.0).
+Index of all tracked documentation for `you_only_live_twice` (VOLCANO).
 
 | Document | Purpose |
 | --- | --- |

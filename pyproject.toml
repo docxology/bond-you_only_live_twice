@@ -11,7 +11,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "you_only_live_twice"
-version = "0.1.0"
+version = "2026.12.29"
 license = {text = "MIT"}
 description = "VOLCANO — special-agent mission software: orbital rendezvous windows, concealed-lair detection, pattern-of-life analysis"
 authors = [

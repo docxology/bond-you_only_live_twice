@@ -3,7 +3,7 @@
 All notable changes to `you_only_live_twice` (VOLCANO / `bond-you_only_live_twice`)
 are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[calendar versioning](docs/guides/versioning-and-releases.md) for new development.
 
 ## [Unreleased]
 
@@ -11,6 +11,11 @@ are documented here. The format follows
 
 - Bound rendezvous samples and window ends to the requested interval.
 - Include the `bond-api` README’s linked `TODO.md` in the vendor copy and its checks. The new upstream pin preserves all previously copied files.
+
+## [2026.12.29] (planned)
+
+- Use calendar versions for the distribution, development citation and
+  manuscript. The vendored protocol package keeps its own version.
 
 ## [0.1.0] - 2026-12-26
 

@@ -25,7 +25,7 @@ uv run python scripts/render_manuscript.py --root . --formats md,html --output-d
 | Protocol preflight | `uv run python scripts/00_preflight.py` | `preflight OK` and PASS checks for the frozen BOND-API provider surface |
 | Vendored provenance | `uv run python scripts/vendor.py --check` | `vendor/bond-api` bytes match recorded provenance |
 | Lineage hygiene | `rg -n "template[_]code_project" .` | No matches |
-| Version consistency | `uv run python scripts/check_versioning.py` | `pyproject.toml`, `you_only_live_twice.__version__`, `CITATION.cff`, and newest `CHANGELOG.md` heading all report `0.1.0` |
+| Version consistency | `uv run python scripts/check_versioning.py` | `pyproject.toml`, `you_only_live_twice.__version__`, `CITATION.cff`, and newest `CHANGELOG.md` heading all report `2026.12.29` |
 | Token and figure artifacts | `scripts/z_generate_manuscript_variables.py`, `scripts/render_figures.py` | Token map and hydrated numbered sections under `output/`; eight figures under `output/figures/`; every `{{TOKEN}}` in numbered sections resolves |
 | Standard manuscript contract | `scripts/render_manuscript.py` render and `--check` | The three `files` entries in `docs/manuscript/config.yaml` exist, are non-empty, contain no placeholders, and match the SHA-256 `output/manuscript/render_manifest.json` |
 | Documentation and standard | `docs/` links and `check_compliance.py` | Required standard checks pass |

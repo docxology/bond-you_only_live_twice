@@ -19,6 +19,7 @@ from typing import Any
 
 import numpy as np
 
+from you_only_live_twice import __version__
 from you_only_live_twice.emitter_localization import (
     SPEED_OF_LIGHT,
     build_sensor_posts,
@@ -75,7 +76,7 @@ __all__ = [
 
 #: Mission identity / version for the VOLCANO (1967) film package.
 CODENAME = "VOLCANO"
-PACKAGE_VERSION = "0.1.0"
+PACKAGE_VERSION = __version__
 #: Deterministic seed — the film's release year.
 SEED = 1967
 

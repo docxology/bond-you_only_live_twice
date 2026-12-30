@@ -7,8 +7,8 @@
 paper:
   title: "You Only Live Twice: VOLCANO — Special-Agent Mission Software"
   subtitle: "Orbital Rendezvous and Capture, Bayesian Hidden-Base Discovery, Infiltration Routing, TDOA Emitter Localization, and Pattern-of-Life Analysis"
-  version: "0.1.0"
-  date: "2026-08-04"
+  version: "2026.12.29"
+  date: "2026-12-29"
 
 authors:
   - name: "Daniel Ari Friedman"
