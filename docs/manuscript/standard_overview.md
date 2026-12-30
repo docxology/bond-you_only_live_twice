@@ -1,7 +1,7 @@
 # Overview
 
 You Only Live Twice: VOLCANO — Special-Agent Mission Software is the PROJECT
-BOND film package for *You Only Live Twice* (1967), version 0.1.0, released
+BOND film package for *You Only Live Twice* (1967), development version 2026.12.29,
 under the MIT License. It is a pure, deterministic computation core with seven
 analytical capabilities exposed through the frozen BOND-API `MissionProvider`
 protocol:
@@ -23,6 +23,6 @@ token generator, so mission outcomes and manuscript claims cannot disagree.
 Domain modules are infrastructure-free; only `mission.py` and
 `manuscript_variables.py` import the frozen protocol from the vendored
 `vendor/bond-api` copy whose bytes are checked by `scripts/vendor.py --check`.
-The package uses no mock framework, and its version 0.1.0 is declared
+The package uses no mock framework, and its development version is declared
 consistently across `pyproject.toml`, `src/you_only_live_twice/__init__.py`,
 `CITATION.cff`, and `docs/manuscript/config.yaml`.

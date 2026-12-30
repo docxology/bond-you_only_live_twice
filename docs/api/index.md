@@ -1,7 +1,7 @@
-# API index — `you_only_live_twice` (VOLCANO, v0.1.0)
+# API index — `you_only_live_twice` (VOLCANO)
 
 Top-level package: `you_only_live_twice` (`src/you_only_live_twice/__init__.py`).
-It exports `__version__ = "0.1.0"` and the submodule names
+It exports `__version__ = "2026.12.29"` and the submodule names
 `emitter_localization`, `hidden_base_discovery`, `infiltration_planning`,
 `mission`, `orbital_capture`, `pattern_of_life`, `rendezvous_windows`,
 `scenario`, and `terrain_anomaly`.
@@ -25,7 +25,7 @@ It exports `__version__ = "0.1.0"` and the submodule names
 | [`you_only_live_twice.scenario`](../../src/you_only_live_twice/scenario.py) | `CODENAME`, `PACKAGE_VERSION`, `SEED`, `build_scenario()`, `solve_mission()`, `scenario_descriptor()`, `scenario_input_hash()` — single deterministic analysis source |
 | [`you_only_live_twice.mission`](../../src/you_only_live_twice/mission.py) | `MissionProvider` (`film`, `brief`, `recon`, `plan`, `execute`, `debrief`), `register_gadgets(registry)`, `self_film()`, `FALLBACK_GADGETS`, `__version__` — frozen BOND-API adapter |
 | [`you_only_live_twice.figures`](../../src/you_only_live_twice/figures.py) | `figures_dir()`, `plot_rendezvous_windows()`, `plot_orbital_capture()`, `plot_concealed_lair()`, `plot_hidden_base_discovery()`, `plot_infiltration_route()`, `plot_pattern_of_life()`, `plot_emitter_localization()`, `plot_emitter_error_sweep()` |
-| [`you_only_live_twice.manuscript_variables`](../../src/you_only_live_twice/manuscript_variables.py) | `load_mission_config()`, `generate_variables()`, `hydrate_sections()` — `{{TOKEN}}` hydration into `output/manuscript/` |
+| [`you_only_live_twice.manuscript_variables`](../../src/you_only_live_twice/manuscript_variables.py) | `load_mission_config()`, `generate_variables()`, `hydrate_sections()` — fill the numbered report sections with measured values in `output/manuscript/` |
 
 ## Entry points
 
@@ -36,5 +36,5 @@ It exports `__version__ = "0.1.0"` and the submodule names
 | [`scripts/render_figures.py`](../../scripts/render_figures.py) | Render the eight deterministic figures under `output/figures/` |
 | [`scripts/z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py) | Write the token map and hydrated numbered sections under `output/` |
 | [`scripts/vendor.py`](../../scripts/vendor.py) | Verify `vendor/bond-api` provenance with `--check` |
-| [`scripts/render_manuscript.py`](../../scripts/render_manuscript.py) | Validate/render the standard placeholder-free manuscript surface offline and verify its manifest |
+| [`scripts/render_manuscript.py`](../../scripts/render_manuscript.py) | Render the three standard sections offline and verify the source and output hashes in the manifest |
 | [`scripts/check_versioning.py`](../../scripts/check_versioning.py) | Check version consistency across metadata files |

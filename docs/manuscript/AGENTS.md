@@ -1,7 +1,7 @@
 ---
 title: "Manuscript directory: you_only_live_twice (VOLCANO)"
 type: "manuscript_guide"
-version: "0.1.0"
+version: "2026.12.29"
 ---
 
 # Manuscript (manuscript/)
